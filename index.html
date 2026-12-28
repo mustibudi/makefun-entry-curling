@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Button Weight — a small curling game</title>
+<meta name="description" content="Button Weight: drag, curl and sweep your stones closest to the button over four ends.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <h1>Button Weight</h1>
+      <p>four ends &middot; four stones each &middot; closest to the button scores</p>
+    </div>
+    <div class="board" aria-label="scoreboard">
+      <div class="cell end-cell"><span class="label">End</span><strong id="endNum">1 / 4</strong></div>
+      <div class="cell you-cell"><span class="label"><i class="dot red"></i>You</span><strong id="scoreYou">0</strong></div>
+      <div class="cell cpu-cell"><span class="label"><i class="dot gold"></i>CPU</span><strong id="scoreCpu">0</strong></div>
+      <div class="cell turn-cell"><span class="label">Throwing</span><strong id="turnName">You</strong></div>
+    </div>
+  </header>
+
+  <section class="rink">
+    <canvas id="ice" width="1000" height="560"></canvas>
+    <div id="banner" class="banner hidden"></div>
+  </section>
+
+  <section class="controls">
+    <div class="how">
+      <p><strong>Drag</strong> from your stone to set line and weight, let go to throw.
+      Pick a curl, then hold <strong>Space</strong> (or press on the ice) to sweep —
+      sweeping carries the stone further and holds it straighter.</p>
+      <p class="fine">Stones that stop short of the far red hog line come off.
+      Only the team closest to the button scores, one point per stone
+      beating the other team's best.</p>
+    </div>
+    <div class="buttons">
+      <div class="curl-group" role="group" aria-label="curl">
+        <button id="curlLeft" type="button">&#8630; curl up</button>
+        <button id="curlNone" type="button" class="on">straight</button>
+        <button id="curlRight" type="button">curl down &#8631;</button>
+      </div>
+      <button id="sweepBtn" type="button">hold to sweep</button>
+      <button id="newGame" type="button" class="primary">new game</button>
+    </div>
+  </section>
+  <p id="message" class="message">Your throw. Drag from the red stone.</p>
+</main>
+<script src="logic.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
