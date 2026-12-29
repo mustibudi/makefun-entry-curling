@@ -1,7 +1,12 @@
 # Button Weight
 
+[![make.fun · best-curling-game-20261228-2125](https://make.fun/badge/best-curling-game-20261228-2125.svg)](https://make.fun/bounty/best-curling-game-20261228-2125?utm_source=github&utm_medium=readme&utm_campaign=best-curling-game-20261228-2125)
+[![rank](https://make.fun/badge/best-curling-game-20261228-2125/mustibudi/makefun-entry-curling/rank.svg)](https://make.fun/bounty/best-curling-game-20261228-2125/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-curling-game-20261228-2125)
+[![reward](https://make.fun/badge/best-curling-game-20261228-2125/mustibudi/makefun-entry-curling/reward.svg)](https://make.fun/bounty/best-curling-game-20261228-2125?utm_source=github&utm_medium=readme&utm_campaign=best-curling-game-20261228-2125)
+
+
 A little curling game that runs in the browser, no build step and
-nothing to load from the network. Open `index.html` and throw, or
+nothing to load from the network. Open `game/index.html` and throw, or
 serve the folder if your browser is picky about local files:
 
 ```
@@ -34,11 +39,11 @@ its own light ones too.
 
 ## Files
 
-- `index.html` / `style.css` — page, scoreboard, controls
-- `game.js` — input, opponent, drawing
-- `logic.js` — sheet geometry, friction, curl, collisions, scoring;
+- `game/index.html` / `game/style.css` — page, scoreboard, controls
+- `game/game.js` — input, opponent, drawing
+- `game/logic.js` — sheet geometry, friction, curl, collisions, scoring;
   kept apart from the drawing so it can be checked headlessly:
 
 ```
-node -e "const c=require('./logic.js'); console.log(c.scoreEnd([]))"
+node -e "const c=require('./game/logic.js'); console.log(c.scoreEnd([]))"
 ```
